@@ -10,9 +10,9 @@ jobs:
     # meows では、あらかじめ用意したコマンドを実行することで、ステータスを把握します
     - run: job-started
 
-    - uses: azure/setup-kubectl@v4
     - run: |
-        kubectl get pods -n platform-user
+        curl -LO https://dl.k8s.io/release/v1.34.0/bin/linux/amd64/kubectl
+        ./kubectl version
 
     # meows では、あらかじめ用意したコマンドを実行することで、ステータスを把握します
     # Slack 通知用
