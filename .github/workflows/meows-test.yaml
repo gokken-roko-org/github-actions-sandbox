@@ -12,6 +12,7 @@ jobs:
 
     - run: |
         curl -LO https://dl.k8s.io/release/v1.34.0/bin/linux/amd64/kubectl
+        chmod +x ./kubectl
         ./kubectl version
 
     # meows では、あらかじめ用意したコマンドを実行することで、ステータスを把握します
