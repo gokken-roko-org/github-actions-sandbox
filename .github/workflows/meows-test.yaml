@@ -1,0 +1,24 @@
+name: meows kubectl
+on: push
+
+jobs:
+  build:
+    name: meows kubectl
+    runs-on: [self-hosted, "platform-user/runnerpool-test"]
+    steps:
+    # Slack 通知用
+    # meows では、あらかじめ用意したコマンドを実行することで、ステータスを把握します
+    - run: job-started
+
+    - uses: azure/setup-kubectl@v4
+    - run: |
+        kubectl get pods -n platform-user
+
+    # meows では、あらかじめ用意したコマンドを実行することで、ステータスを把握します
+    # Slack 通知用
+    - if: success()
+      run: job-success
+    - if: cancelled()
+      run: job-cancelled
+    - if: failure()
+      run: job-failure
